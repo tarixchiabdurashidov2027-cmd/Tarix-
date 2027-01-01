@@ -40,7 +40,12 @@ const C=[["📚","Mavzulashtirilgan testlar","#14558f","#2d86c4",S.map((x,k)=>k)
 ["🎯","DTM testlari","#6b2d5c","#a14a86",[]]];
 function menu(){m.textContent='';C.forEach(c=>{const e=el('button','','c');e.style.setProperty('--a',c[2]);e.style.setProperty('--b',c[3]);
  e.innerHTML='<i>'+c[0]+'</i><span><b>'+c[1]+'</b><small>'+(c[4].length?c[4].length+' ta test to‘plami':'Tez orada')+'</small></span>';e.onclick=()=>list(c)})}
-function list(c){m.textContent='';el('button','← Bosh sahifa').onclick=menu;el('h2',c[0]+' '+c[1]);
+const K=[["6-sinf Qadimgi dunyo tarixi",[0]]];
+[7,8,9,10,11].forEach(g=>["O‘zbekiston","Jahon"].forEach(x=>K.push([g+"-sinf "+x+" tarixi",g==10&&x=="Jahon"?[1,2,3,4,5]:[]])));
+function tests(ids,back){el('button','← Orqaga').onclick=back;ids.forEach(k=>el('button',S[k][0]+' ('+S[k][1].length+' ta savol)','v').onclick=()=>{n=k;i=s=0;test()})}
+function grades(){m.textContent='';el('button','← Bosh sahifa').onclick=menu;el('h2','📚 Mavzulashtirilgan testlar');
+ K.forEach(([t,ids])=>el('button',t+(ids.length?' ('+ids.length+' ta test)':' · tez orada'),'v').onclick=()=>{m.textContent='';el('h2',t);tests(ids,grades);if(!ids.length)el('p','Bu bo‘limga testlar tez orada qo‘shiladi.')})}
+function list(c){if(c===C[0])return grades();m.textContent='';el('button','← Bosh sahifa').onclick=menu;el('h2',c[0]+' '+c[1]);
  if(!c[4].length)el('p','Bu bo‘limga testlar tez orada qo‘shiladi.');
  c[4].forEach(k=>el('button',S[k][0]+' ('+S[k][1].length+' ta savol)','v').onclick=()=>{n=k;i=s=0;test()})}
 const m=document.getElementById('m');let i=0,s=0,mem=[];
