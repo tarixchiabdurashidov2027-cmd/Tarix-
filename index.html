@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ulug‘bek Tarix</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#eef3f6;--card:#fff;--ink:#132a3e;--blue:#14558f;--gold:#b7861d;--line:#cbd8e2;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1d2a;--card:#182b3c;--ink:#e8f0f6;--blue:#2d78b8;--gold:#e0b354;--line:#2e475d}}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1{font:700 28px Georgia,serif;margin:4px 0 12px;border-bottom:4px double var(--gold)}
+nav{display:flex;gap:6px;margin-bottom:16px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;cursor:pointer}
+nav button{flex:1;padding:10px 4px}
+nav .on{background:var(--blue);color:#fff}
+.v{display:block;width:100%;text-align:left;margin:8px 0}
+.ok{border:2px solid #2e9e5b}.no{border:2px solid #d24b4b}
+</style>
+</head>
+<body>
+<h1>Ulug‘bek Tarix</h1>
+<nav><button data-t="test">Testlar</button><button data-t="res">Natijalarim</button><button data-t="live">Jonli dars</button></nav>
+<main id="m"></main>
+<script>
+const tg=window.Telegram&&Telegram.WebApp; if(tg){tg.ready();tg.expand()}
+// Savol, variantlar, to‘g‘ri javob raqami (0 dan boshlanadi)
+const Q=[
+["Teshiktosh g‘oridan qaysi odam turiga mansub bolaning qoldig‘i topilgan?",["Kromanyon","Neandertal","Pitekantrop"],1],
+["Selungur makoni qaysi hududda joylashgan?",["Farg‘ona vodiysi","Xorazm","Surxondaryo"],0],
+["Zarautsoy nimasi bilan mashhur?",["Qadimgi yozuvlari","Qal’a devorlari","Qoyatosh rasmlari"],2],
+["Kaltaminor madaniyati qaysi davrga oid?",["Paleolit","Neolit","Temir davri"],1],
+["Sopollitepa qaysi davr yodgorligi?",["Bronza davri","Mezolit","Antik davr"],0]];
+const m=document.getElementById('m');let i=0,s=0,mem=[];
+function load(){try{return JSON.parse(localStorage.getItem('natija'))||mem}catch(e){return mem}}
+function save(r){mem=r;try{localStorage.setItem('natija',JSON.stringify(r))}catch(e){}}
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;m.append(e);return e}
+function test(){
+ m.textContent='';
+ if(i==Q.length){el('h2','Natija: '+s+' / '+Q.length);el('button','Qayta ishlash','v').onclick=()=>{i=s=0;test()};return}
+ const [q,v,t]=Q[i];el('p','1-mavzu, '+(i+1)+'-savol / '+Q.length);el('h3',q);
+ const b=v.map(x=>el('button',x,'v'));
+ b.forEach((x,k)=>x.onclick=()=>{
+  b.forEach(y=>y.disabled=true);b[t].className='v ok';b[t].textContent+=' ✓';
+  if(k==t)s++;else{x.className='v no';x.textContent+=' ✗'}
+  if(i==Q.length-1)save([...load(),{d:new Date().toLocaleDateString('ru-RU'),s}]);
+  el('button',i==Q.length-1?'Natijani ko‘rish':'Keyingi savol','v').onclick=()=>{i++;test()}
+ })
+}
+function res(){m.textContent='';const r=load();if(!r.length)el('p','Hali natija yo‘q. “Testlar” bo‘limida birinchi testni ishlang.');r.slice().reverse().forEach(x=>el('p',x.d+': '+x.s+' / '+Q.length))}
+function live(){m.textContent='';el('h3','Keyingi jonli dars');el('p','Sana va vaqt tez orada e’lon qilinadi.')}
+const T={test,res,live},N=document.querySelectorAll('nav button');
+N.forEach(b=>b.onclick=()=>{N.forEach(x=>x.className=x==b?'on':'');T[b.dataset.t]()});
+N[0].click();
+</script>
+</body>
+</html>
