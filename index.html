@@ -64,7 +64,10 @@ const E=[[1336,"Amir Temur tug‘ildi"],[1370,"Amir Temur hokimiyatga keldi"],[1
 function chrono(){m.textContent='';el('button','← Bosh sahifa').onclick=menu;el('h3','Voqealarni eng qadimgisidan boshlab bosing');
  const set=mix(E).slice(0,4),order=set.map(x=>x[0]).sort((a,b)=>a-b);let step=0,err=0;
  set.forEach(([y,t])=>{const b=el('button',t,'v');b.onclick=()=>{if(y==order[step]){b.className='v ok';b.textContent=y+' — '+t;b.disabled=true;if(++step==4){el('p',err?'Tugadi. Xatolar soni: '+err:'A’lo! Birorta ham xato yo‘q 🎉');el('button','Yangi to‘plam','v').onclick=chrono}}else{err++;b.className='v no'}}})}
-function list(c){if(c===C[0])return grades();m.textContent='';el('button','← Bosh sahifa').onclick=menu;el('h2',c[0]+' '+c[1]);
+const D=[["📘","O‘zbekiston tarixi","Majburiy fan","#14558f","#2d86c4",[]],["📕","Tarix","Asosiy fan","#8a2f2f","#c25545",[]]];
+function dtm(){m.textContent='';el('button','← Bosh sahifa').onclick=menu;el('h2','🎯 DTM testlari');
+ D.forEach(([ic,t,info,a,b,ids])=>card(ic,t,info+(ids.length?'':' · tez orada'),a,b,()=>{m.textContent='';el('h2',ic+' '+t);tests(ids,dtm);if(!ids.length)el('p','Bu bo‘limga testlar tez orada qo‘shiladi.')}))}
+function list(c){if(c===C[3])return dtm();if(c===C[0])return grades();m.textContent='';el('button','← Bosh sahifa').onclick=menu;el('h2',c[0]+' '+c[1]);
  if(!c[4].length)el('p','Bu bo‘limga testlar tez orada qo‘shiladi.');
  c[4].forEach(k=>el('button',S[k][0]+' ('+S[k][1].length+' ta savol)','v').onclick=()=>{n=k;i=s=0;test()})}
 const m=document.getElementById('m');let i=0,s=0,mem=[];
