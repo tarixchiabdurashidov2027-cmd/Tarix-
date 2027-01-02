@@ -39,12 +39,30 @@ const C=[["📚","Mavzulashtirilgan testlar","#14558f","#2d86c4",S.map((x,k)=>k)
 ["🎓","Attestatsiya","#1d6b4f","#2f9a73",[]],
 ["🎯","DTM testlari","#6b2d5c","#a14a86",[]]];
 function menu(){m.textContent='';C.forEach(c=>{const e=el('button','','c');e.style.setProperty('--a',c[2]);e.style.setProperty('--b',c[3]);
- e.innerHTML='<i>'+c[0]+'</i><span><b>'+c[1]+'</b><small>'+(c[4].length?c[4].length+' ta test to‘plami':'Tez orada')+'</small></span>';e.onclick=()=>list(c)})}
+ e.innerHTML='<i>'+c[0]+'</i><span><b>'+c[1]+'</b><small>'+(c[4].length?c[4].length+' ta test to‘plami':'Tez orada')+'</small></span>';e.onclick=()=>list(c)});el('h3','Mashq zali');
+ card('⚡','60 soniyalik blits','Tezlik va xotira sinovi','#a3361f','#e0662f',blitz);
+ card('⏳','Xronologiya o‘yini','Voqealarni tartibla','#24506b','#3b8a9e',chrono);
+ card('🔁','Xatolarim',get().length+' ta savol takrorlashni kutyapti','#4a3a8c','#7663c4',wrong)}
 const K=[["6-sinf Qadimgi dunyo tarixi",[0]]];
 [7,8,9,10,11].forEach(g=>["O‘zbekiston","Jahon"].forEach(x=>K.push([g+"-sinf "+x+" tarixi",g==10&&x=="Jahon"?[1,2,3,4,5]:[]])));
 function tests(ids,back){el('button','← Orqaga').onclick=back;ids.forEach(k=>el('button',S[k][0]+' ('+S[k][1].length+' ta savol)','v').onclick=()=>{n=k;i=s=0;test()})}
 function grades(){m.textContent='';el('button','← Bosh sahifa').onclick=menu;el('h2','📚 Mavzulashtirilgan testlar');
  K.forEach(([t,ids])=>el('button',t+(ids.length?' ('+ids.length+' ta test)':' · tez orada'),'v').onclick=()=>{m.textContent='';el('h2',t);tests(ids,grades);if(!ids.length)el('p','Bu bo‘limga testlar tez orada qo‘shiladi.')})}
+function get(){try{return JSON.parse(localStorage.getItem('xato'))||W}catch(e){return W}}let W=[];
+function mark(q,ok){const a=get().filter(x=>x[0]!=q[0]);if(!ok)a.push(q);W=a;try{localStorage.setItem('xato',JSON.stringify(a))}catch(e){}}
+const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function card(ic,name,info,a,b,fn){const e=el('button','','c');e.style.setProperty('--a',a);e.style.setProperty('--b',b);e.innerHTML='<i>'+ic+'</i><span><b>'+name+'</b><small>'+info+'</small></span>';e.onclick=fn}
+function wrong(){const a=get();if(!a.length){m.textContent='';el('button','← Bosh sahifa').onclick=menu;el('p','Hozircha xato yo‘q. Test ishlang, xato savollar shu yerga yig‘iladi.');return}
+ n=S.findIndex(x=>x[0]=='Xatolar ustida ishlash');if(n<0)n=S.push(['Xatolar ustida ishlash',[]])-1;S[n][1]=mix(a);i=s=0;test()}
+function blitz(){const all=mix(S.filter(x=>x[0]!='Xatolar ustida ishlash').flatMap(x=>x[1]));let p=0,ball=0,left=60;m.textContent='';
+ const h=el('h2',''),box=el('div',''),head=()=>h.textContent='⏱ '+left+' soniya · '+ball+' ball';
+ function ask(){box.textContent='';const [q,v,t]=all[p++%all.length];const add=(g,x)=>{const e=document.createElement(g);e.textContent=x;box.append(e);return e};add('h3',q);
+  v.forEach((x,k)=>{const b=add('button',x);b.className='v';b.onclick=()=>{if(left<=0)return;if(k==t)ball++;mark(all[(p-1)%all.length],k==t);head();ask()}})}
+ head();ask();const id=setInterval(()=>{if(!h.isConnected)return clearInterval(id);left--;head();if(left<=0){clearInterval(id);box.textContent='Vaqt tugadi! Natijangiz: '+ball+' ball.'}},1000)}
+const E=[[1336,"Amir Temur tug‘ildi"],[1370,"Amir Temur hokimiyatga keldi"],[1402,"Anqara jangi"],[1865,"Rossiya qo‘shinlari Toshkentni egalladi"],[1885,"Hindiston milliy kongressi tuzildi"],[1914,"Birinchi jahon urushi boshlandi"],[1929,"Jahon iqtisodiy inqirozi boshlandi"],[1949,"NATO tuzildi"],[1955,"Varshava shartnomasi tashkiloti tuzildi"],[1960,"“Afrika yili”"],[1985,"Qayta qurish boshlandi"],[1991,"O‘zbekiston mustaqilligi e’lon qilindi"]];
+function chrono(){m.textContent='';el('button','← Bosh sahifa').onclick=menu;el('h3','Voqealarni eng qadimgisidan boshlab bosing');
+ const set=mix(E).slice(0,4),order=set.map(x=>x[0]).sort((a,b)=>a-b);let step=0,err=0;
+ set.forEach(([y,t])=>{const b=el('button',t,'v');b.onclick=()=>{if(y==order[step]){b.className='v ok';b.textContent=y+' — '+t;b.disabled=true;if(++step==4){el('p',err?'Tugadi. Xatolar soni: '+err:'A’lo! Birorta ham xato yo‘q 🎉');el('button','Yangi to‘plam','v').onclick=chrono}}else{err++;b.className='v no'}}})}
 function list(c){if(c===C[0])return grades();m.textContent='';el('button','← Bosh sahifa').onclick=menu;el('h2',c[0]+' '+c[1]);
  if(!c[4].length)el('p','Bu bo‘limga testlar tez orada qo‘shiladi.');
  c[4].forEach(k=>el('button',S[k][0]+' ('+S[k][1].length+' ta savol)','v').onclick=()=>{n=k;i=s=0;test()})}
@@ -59,7 +77,7 @@ function test(){
  const b=v.map(x=>el('button',x,'v'));
  b.forEach((x,k)=>x.onclick=()=>{
   b.forEach(y=>y.disabled=true);b[t].className='v ok';b[t].textContent+=' ✓';
-  if(k==t)s++;else{x.className='v no';x.textContent+=' ✗'}
+  if(k==t)s++;else{x.className='v no';x.textContent+=' ✗'}mark(Q[i],k==t);
   if(i==Q.length-1)save([...load(),{d:new Date().toLocaleDateString('ru-RU'),s,t:Q.length,m:S[n][0]}]);
   el('button',i==Q.length-1?'Natijani ko‘rish':'Keyingi savol','v').onclick=()=>{i++;test()}
  })
